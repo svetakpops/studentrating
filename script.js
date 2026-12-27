@@ -220,23 +220,19 @@ if (snow && !prefersReducedMotion) {
 const secretTree = document.getElementById("secretTree");
 const secretMessage = document.getElementById("secretMessage");
 
-let treeClicks = 0;
-let treeTimer;
+let clicks = 0;
 
-secretTree.addEventListener("click", () => {
-    treeClicks++;
+if (secretTree && secretMessage) {
+    secretTree.addEventListener("click", () => {
+        clicks++;
 
-    clearTimeout(treeTimer);
+        console.log("Нажатие на ёлку:", clicks);
 
-    treeTimer = setTimeout(() => {
-        treeClicks = 0;
-    }, 2000);
-
-    if (treeClicks >= 5) {
-        treeClicks = 0;
-
-        secretMessage.classList.remove("show");
-        void secretMessage.offsetWidth;
-        secretMessage.classList.add("show");
-    }
-});
+        if (clicks >= 5) {
+            clicks = 0;
+            alert("💩 ДАНЯ ЛОХ 💩");
+        }
+    });
+} else {
+    console.log("Не найдена ёлка или сообщение!");
+}
