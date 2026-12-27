@@ -319,3 +319,39 @@ footer small {
     scroll-behavior: auto !important;
   }
 }
+#secretTree {
+    cursor: pointer;
+    display: inline-block;
+    user-select: none;
+}
+
+#secretMessage {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: #172554;
+    color: #fff;
+    border: 2px solid #60a5fa;
+    border-radius: 20px;
+    padding: 25px 30px;
+    font-size: clamp(24px, 7vw, 42px);
+    font-weight: 900;
+    text-align: center;
+    z-index: 9999;
+    opacity: 0;
+    pointer-events: none;
+    box-shadow: 0 0 40px #3b82f6;
+}
+
+#secretMessage.show {
+    animation: secretPop 2.5s ease forwards;
+}
+
+@keyframes secretPop {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0); }
+    15% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+    25% { transform: translate(-50%, -50%) scale(1); }
+    80% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(0.7); }
+}
