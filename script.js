@@ -217,3 +217,26 @@ if (snow && !prefersReducedMotion) {
     snow.appendChild(flake);
   }
 }
+const secretTree = document.getElementById("secretTree");
+const secretMessage = document.getElementById("secretMessage");
+
+let treeClicks = 0;
+let treeTimer;
+
+secretTree.addEventListener("click", () => {
+    treeClicks++;
+
+    clearTimeout(treeTimer);
+
+    treeTimer = setTimeout(() => {
+        treeClicks = 0;
+    }, 2000);
+
+    if (treeClicks >= 5) {
+        treeClicks = 0;
+
+        secretMessage.classList.remove("show");
+        void secretMessage.offsetWidth;
+        secretMessage.classList.add("show");
+    }
+});
